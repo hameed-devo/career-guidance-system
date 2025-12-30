@@ -1,0 +1,138 @@
+.autocomplete-container {
+  width: 100%;
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.autocomplete-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+.autocomplete-input-wrapper {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px;
+  background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  min-height: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.autocomplete-input-wrapper:focus-within {
+  border-color: #00c9ff;
+  box-shadow: 0 0 0 3px rgba(0, 201, 255, 0.1);
+}
+
+.selected-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-right: 5px;
+}
+
+.selected-item {
+  background: linear-gradient(135deg, #00c9ff, #92fe9d);
+  color: #121212;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.remove-item {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.remove-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.autocomplete-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 6px 8px;
+  font-size: 14px;
+  background: transparent;
+  color: #e0e0e0;
+  min-width: 120px;
+}
+
+.autocomplete-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.suggestions-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+  color: #e0e0e0;
+  font-size: 13px;
+}
+
+.suggestion-item:hover {
+  background: linear-gradient(135deg, #3d4758 0%, #2a3442 100%);
+  color: #00c9ff;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.helper-text {
+  font-size: 11px;
+  color: #a0a0a0;
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.selection-count {
+  font-weight: 600;
+  color: #00c9ff;
+}
+
+@media (max-width: 768px) {
+  .autocomplete-input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
